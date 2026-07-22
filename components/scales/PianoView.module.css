@@ -1,0 +1,47 @@
+.wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.svg {
+  width: 100%;
+  max-width: 380px;
+  display: block;
+  margin: 0 auto;
+}
+
+.keyActive {
+  cursor: pointer;
+}
+
+.keyInert {
+  cursor: default;
+}
+
+.whiteKey,
+.blackKey {
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.degreeLabel {
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+
+.degreeLabelSmall {
+  font-size: 9px;
+  font-family: var(--font-mono);
+}
+
+.offsetLabel {
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.caption {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 8px 0 0;
+}

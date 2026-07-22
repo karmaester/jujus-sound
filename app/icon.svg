@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Juju's Sound">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d1a28"/>
+      <stop offset="1" stop-color="#0b0a10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#8b5cf6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bars" x1="0" y1="120" x2="0" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f4f8"/>
+      <stop offset="0.5" stop-color="#c9b8ff"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- squircle tile -->
+  <path d="M256 16 C120 16 16 120 16 256 C16 392 120 496 256 496 C392 496 496 392 496 256 C496 120 392 16 256 16 Z" fill="url(#tile)"/>
+  <path d="M256 16 C120 16 16 120 16 256 C16 392 120 496 256 496 C392 496 496 392 496 256 C496 120 392 16 256 16 Z" fill="url(#glow)"/>
+  <path d="M256 18 C121 18 18 121 18 256 C18 391 121 494 256 494 C391 494 494 391 494 256 C494 121 391 18 256 18 Z" fill="none" stroke="#2e2b3b" stroke-width="4"/>
+
+  <!-- symmetric audio waveform: five rounded bars -->
+  <g fill="url(#bars)">
+    <rect x="120" y="216" width="40" height="80"  rx="20"/>
+    <rect x="184" y="168" width="40" height="176" rx="20"/>
+    <rect x="248" y="120" width="40" height="272" rx="20"/>
+    <rect x="312" y="168" width="40" height="176" rx="20"/>
+    <rect x="376" y="216" width="40" height="80"  rx="20"/>
+  </g>
+</svg>

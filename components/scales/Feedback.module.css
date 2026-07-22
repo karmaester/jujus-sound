@@ -1,0 +1,11 @@
+.msg {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--error);
+}
+
+.msg[data-ok="true"] {
+  color: var(--green);
+}

@@ -1,0 +1,19 @@
+/* Labeled content block used to structure every lesson's prose. */
+
+.section {
+  margin-top: 18px;
+}
+
+.section:first-child {
+  margin-top: 4px;
+}
+
+.heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 7px;
+}

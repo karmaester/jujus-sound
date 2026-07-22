@@ -1,0 +1,45 @@
+/* Collapsible "Saber más" panel — same expand pattern as LessonShell, scoped
+   to a single deep-dive block. */
+
+.wrap {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.toggle {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  min-height: 44px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--text);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
+}
+
+.chevron {
+  color: var(--accent-2);
+}
+
+.body {
+  padding: 0 14px 14px;
+}

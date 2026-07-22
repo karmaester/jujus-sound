@@ -1,0 +1,82 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-left: calc(20px + env(safe-area-inset-left));
+  padding-right: calc(20px + env(safe-area-inset-right));
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .nav {
+    justify-content: center;
+  }
+  .links {
+    width: 100%;
+    justify-content: center;
+  }
+  .link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: clamp(18px, 2.2vw, 22px);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  /* Silver → purple wordmark, matching the app's H1 gradient identity. */
+  color: var(--text);
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent-2) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.link:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.link[data-active="true"] {
+  color: #0b0a10;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.link[data-active="true"]:hover {
+  filter: brightness(1.1);
+}
