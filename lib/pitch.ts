@@ -3,6 +3,8 @@
 // threshold parameterized (was a hardcoded 0.008) so it can be driven by
 // Settings.rmsThreshold.
 
+import { NOTE_NAMES_EN as NOTE_NAMES } from "@/lib/notes";
+
 /**
  * Detect the fundamental frequency of a time-domain audio buffer using the
  * ACF2+ autocorrelation method. Returns -1 when no reliable pitch is found
@@ -64,21 +66,6 @@ export function autoCorrelate(
   if (freq < 55 || freq > 1800) return -1;
   return freq;
 }
-
-const NOTE_NAMES = [
-  "C",
-  "C#",
-  "D",
-  "D#",
-  "E",
-  "F",
-  "F#",
-  "G",
-  "G#",
-  "A",
-  "A#",
-  "B",
-];
 
 /** Convert a frequency in Hz to a fractional MIDI note number. */
 export function freqToMidiFloat(f: number): number {

@@ -248,14 +248,15 @@ export const SCALES: Scale[] = [
   },
 ];
 
-export const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+// Re-exported from the shared note module so existing importers keep working.
+export { NOTE_NAMES_EN as NOTE_NAMES } from "@/lib/notes";
 
 export const TONICS: Tonic[] = [
   { label: "C3", midi: 48 }, { label: "D3", midi: 50 }, { label: "E3", midi: 52 },
   { label: "G3", midi: 55 }, { label: "A3", midi: 57 }, { label: "C4", midi: 60 },
 ];
 
-export const midiFreq = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
+export { midiFreq } from "@/lib/notes";
 
 export const GLOSSARY: [string, string][] = [
   ["Altura tonal", "Qué tan agudo o grave es un sonido. Vibración más rápida = altura más aguda."],
