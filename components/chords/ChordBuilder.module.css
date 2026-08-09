@@ -37,6 +37,15 @@
   font-style: italic;
 }
 
+.tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+  padding: 0 16px;
+}
+
 .wrap {
   max-width: 860px;
   margin: 0 auto;

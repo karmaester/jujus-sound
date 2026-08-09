@@ -11,12 +11,23 @@ import type { ChordCatId } from "@/lib/chords/types";
 import shared from "../shared.module.css";
 import ChordCard from "./ChordCard";
 import CompareBar from "./CompareBar";
+import ContextLessons from "./ContextLessons";
 import Lessons from "./Lessons";
+import ProgressionTab from "./ProgressionTab";
 import type { KeyboardCompare } from "./ChordKeyboard";
 import styles from "./ChordBuilder.module.css";
 
 const ROOT_LABEL_ID = "chord-root-label";
 const catLabelId = (id: string) => `chord-cat-${id}`;
+
+/** `build` isolates one chord; `context` puts chords back into a key. Mirrors
+ * the tab registry in `components/scales/WorldScales.tsx`. */
+type Tab = "build" | "context";
+
+const TABS: readonly [Tab, string][] = [
+  ["build", "Constructor"],
+  ["context", "En contexto"],
+];
 
 /** Seconds between arpeggio voices — slow enough that the ear separates each
  * interval instead of hearing one blurred chord. */
@@ -44,6 +55,7 @@ const RESOLUTION_DURATION = 1.8;
  * audio engine. Ported from the original standalone `ConstructorAcordes`
  * artifact. */
 export default function ChordBuilder() {
+  const [tab, setTab] = useState<Tab>("build");
   const [rootPc, setRootPc] = useState(0);
   const [chordId, setChordId] = useState("maj");
   const [inversion, setInversion] = useState<Inversion>(0);
@@ -276,6 +288,13 @@ export default function ChordBuilder() {
     setCompareId(nextCompareId);
   };
 
+  /** A tab switch is a hard stop: the outgoing tab's audio and timers are the
+   * one thing the incoming tab cannot clean up for itself. */
+  const selectTab = (next: Tab) => {
+    preparePlayback();
+    setTab(next);
+  };
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -286,7 +305,22 @@ export default function ChordBuilder() {
         </p>
       </header>
 
-      <div className={styles.wrap}>
+      <nav className={styles.tabs} aria-label="Secciones del constructor de acordes">
+        {TABS.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => selectTab(id)}
+            className={shared.chip}
+            data-active={tab === id}
+            aria-pressed={tab === id}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className={styles.wrap} hidden={tab !== "build"}>
         <DeepDive title="¿Qué es un intervalo? (30 segundos)">
           <p className={styles.introText}>
             Un <strong>intervalo</strong> es la distancia entre dos notas, medida en{" "}
@@ -395,6 +429,24 @@ export default function ChordBuilder() {
           resolución), y termina escuchando el trítono escondido dentro de la Séptima dominante.
         </p>
       </div>
+
+      {/* The builder panel is hidden rather than unmounted so a trip to the
+          other tab does not throw away the chord you had selected; its playback
+          is the builder's own and `selectTab` already stopped it. The
+          progression panel is unmounted instead, because it schedules its own
+          timers and unmounting is the one cleanup nobody can forget. */}
+      {tab === "context" && (
+        <div className={styles.wrap}>
+          <ProgressionTab playChord={playChord} stopAll={stopAll} />
+          <ContextLessons />
+
+          <p className={styles.footnote}>
+            Consejo: elige el blues de 12 compases, escúchalo con la conducción de voces activada y
+            vuelve a escucharlo sin ella. Son los mismos doce acordes; solo cambia por dónde pasa la
+            mano.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
