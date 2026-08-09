@@ -57,8 +57,32 @@
   color: var(--text-secondary);
 }
 
+.inversionLabel {
+  margin: 18px 0 6px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.inversionChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .keyboard {
-  margin: 20px 0 6px;
+  margin: 14px 0 6px;
+}
+
+.tensionNote {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border: 1px dashed var(--error);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 
 .keyboardCaption {

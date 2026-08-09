@@ -40,3 +40,21 @@
 .intervalLabelSmall {
   font-size: 8.5px;
 }
+
+/* Tension bracket. Dashes are the point: a broken line reads as unstable,
+   and the TRÍTONO / 2ª MENOR caption carries the meaning without the hue. */
+.bracket {
+  fill: none;
+  stroke: var(--error);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+
+.tensionLabel {
+  fill: var(--error);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
