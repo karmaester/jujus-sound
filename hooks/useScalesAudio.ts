@@ -1,12 +1,8 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import { ensureAudioBus, type AudioBus } from "@/lib/audio-context";
 import type { PlayNoteFn, PlayNoteOptions } from "@/lib/scales/types";
-
-// Minimal window augmentation for the Safari-prefixed AudioContext (mirrors hooks/useAudioEngine.ts).
-type WindowWithWebkitAudio = Window & {
-  webkitAudioContext?: typeof AudioContext;
-};
 
 interface DroneState {
   gain: GainNode;
@@ -25,31 +21,19 @@ export interface UseScalesAudioResult {
  * listening. Ported verbatim from the original artifact's `useAudio` hook.
  */
 export function useScalesAudio(): UseScalesAudioResult {
-  const ctxRef = useRef<AudioContext | null>(null);
+  const busRef = useRef<AudioBus | null>(null);
   const droneRef = useRef<DroneState | null>(null);
 
-  const ensure = useCallback((): AudioContext => {
-    if (!ctxRef.current) {
-      const AudioContextCtor =
-        window.AudioContext || (window as WindowWithWebkitAudio).webkitAudioContext;
-      if (!AudioContextCtor) {
-        throw new Error("Web Audio API no está disponible en este navegador.");
-      }
-      ctxRef.current = new AudioContextCtor();
-    }
-    // Resume synchronously (no await) so iOS Safari treats this as part of
-    // the triggering user-gesture click handler, matching useAudioEngine.ts.
-    if (ctxRef.current.state === "suspended") ctxRef.current.resume();
-    return ctxRef.current;
-  }, []);
+  const ensure = useCallback((): AudioBus => ensureAudioBus(busRef), []);
 
   const playNote = useCallback<PlayNoteFn>(
     (freq, options: PlayNoteOptions = {}) => {
       const { when = 0, dur = 0.55, bell = false, gain = 0.5 } = options;
-      const ctx = ensure();
+      const bus = ensure();
+      const ctx = bus.ctx;
       const t = ctx.currentTime + when;
       const master = ctx.createGain();
-      master.connect(ctx.destination);
+      master.connect(bus.master);
       master.gain.setValueAtTime(0, t);
       master.gain.linearRampToValueAtTime(gain, t + 0.012);
       master.gain.exponentialRampToValueAtTime(0.001, t + dur + (bell ? 0.9 : 0.3));
@@ -72,7 +56,8 @@ export function useScalesAudio(): UseScalesAudioResult {
 
   const setDrone = useCallback(
     (on: boolean, tonicFreq: number) => {
-      const ctx = ensure();
+      const bus = ensure();
+      const ctx = bus.ctx;
       if (droneRef.current) {
         droneRef.current.gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
         const old = droneRef.current;
@@ -83,7 +68,7 @@ export function useScalesAudio(): UseScalesAudioResult {
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0.0001, ctx.currentTime);
         gain.gain.linearRampToValueAtTime(0.07, ctx.currentTime + 0.6);
-        gain.connect(ctx.destination);
+        gain.connect(bus.master);
         const oscs = [tonicFreq, tonicFreq * 1.5, tonicFreq * 2].map((f, i) => {
           const o = ctx.createOscillator();
           o.type = i === 0 ? "triangle" : "sine";
