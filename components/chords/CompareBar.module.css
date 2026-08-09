@@ -1,0 +1,87 @@
+/* A/B comparison strip. Sits above the chord card because it chooses what the
+   card's keyboard will draw. */
+
+.bar {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+.row,
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.presets {
+  margin-top: 10px;
+}
+
+.presetLabel {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+}
+
+.diffText {
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.legend {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Shape carries the meaning — a solid disc versus an open ring — so the
+   legend still reads without relying on the two hues. */
+.swatchFilled,
+.swatchRing {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.swatchFilled {
+  background: var(--text);
+}
+
+.swatchRing {
+  background: var(--bg);
+  border: 2.5px solid var(--swatch-color, var(--text-secondary));
+}
