@@ -36,13 +36,31 @@ const LESSONS: { n: number; title: string; Component: React.ComponentType<Lesson
   { n: 6, title: "Vuelta al mundo: adivina el origen de la escala", Component: Lesson6 },
 ];
 
+export interface WorldScalesProps {
+  /** Scale selected on first render. An id no longer in `SCALES` is ignored so
+   * a stale link opens the atlas instead of breaking it. */
+  initialScaleId?: string;
+  /** Tab shown on first render. */
+  initialTab?: Tab;
+}
+
 /** Client orchestrator for the whole scales explorer: tab switching,
  * selection/tonic/compare/drone state, the additive-synth audio engine, and
  * lesson-progress persistence. Logic ported verbatim from the original
- * artifact's top-level `WorldScales` component. */
-export default function WorldScales() {
-  const [tab, setTab] = useState<Tab>("learn");
-  const [selId, setSelId] = useState("major");
+ * artifact's top-level `WorldScales` component.
+ *
+ * Both props default to what the route used to hard-code, so `/escalas` with no
+ * query string behaves exactly as before; `/escalas?scale=…` is what makes them
+ * worth having (see `app/escalas/page.tsx`). They seed initial state only —
+ * navigating within the app afterwards is the user's business, not the URL's. */
+export default function WorldScales({
+  initialScaleId = "major",
+  initialTab = "learn",
+}: WorldScalesProps) {
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [selId, setSelId] = useState(() =>
+    SCALES.some((s) => s.id === initialScaleId) ? initialScaleId : "major"
+  );
   const [view, setView] = useState<ScaleView>("wheel");
   const [tonicMidi, setTonicMidi] = useState(57);
   const [authentic, setAuthentic] = useState(false);
