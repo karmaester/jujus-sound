@@ -20,6 +20,10 @@ const catLabelId = (id: string) => `chord-cat-${id}`;
 
 /** Seconds between arpeggio voices — slow enough that the ear separates each
  * interval instead of hearing one blurred chord. */
+/** Hue for the compared chord's tones. Matches --accent-2 in globals.css and
+ * is deliberately outside the four category colors. */
+const COMPARE_B_COLOR = "#c084fc";
+
 const ARPEGGIO_STEP = 0.3;
 const BLOCK_DURATION = 1.6;
 const INTERVAL_FLASH_MS = 700;
@@ -92,7 +96,11 @@ export default function ChordBuilder() {
   const rootName = NOTE_NAMES_ES[rootPc];
   const nameA = `${rootName} ${chord.name}`;
   const nameB = compareChord ? `${rootName} ${compareChord.name}` : "";
-  const compareColor = compareChord ? CATS[compareChord.cat].color : cat.color;
+  // The B side gets one fixed hue rather than its own category color: the two
+  // chords being compared are often in the same category (Mayor vs Menor are
+  // both triads), which would draw both sides' rings in the same gold and make
+  // the hue carry no information at all.
+  const compareColor = COMPARE_B_COLOR;
 
   const keyboardCompare: KeyboardCompare | null =
     diff && compareVoiced
