@@ -15,11 +15,31 @@ export interface AudioBus {
   master: GainNode;
 }
 
+export interface AudioBusOptions {
+  /**
+   * Insert a brick-wall limiter between the master gain and the destination.
+   *
+   * Off by default so the bus is bit-transparent: a single melodic voice peaks
+   * around -8 dBFS, so any threshold low enough to catch it would colour every
+   * note. Only polyphonic callers, which can sum several voices at once, need
+   * the safety net.
+   */
+  limiter?: boolean;
+}
+
+// Threshold sits just under 0 dBFS so the limiter is a clipping catch and not a
+// tone control: the loudest six-voice chord peaks near -4 dBFS and passes
+// through untouched, while anything that would actually clip gets held back.
+const LIMITER_THRESHOLD_DB = -2;
+
 /**
  * Lazily create (and keep resumed) the shared audio bus, storing it in the
  * caller's ref so each hook instance owns exactly one context.
  */
-export function ensureAudioBus(ref: { current: AudioBus | null }): AudioBus {
+export function ensureAudioBus(
+  ref: { current: AudioBus | null },
+  options: AudioBusOptions = {}
+): AudioBus {
   if (!ref.current) {
     const AudioContextCtor =
       window.AudioContext ?? (window as WindowWithWebkitAudio).webkitAudioContext;
@@ -29,19 +49,19 @@ export function ensureAudioBus(ref: { current: AudioBus | null }): AudioBus {
     const ctx = new AudioContextCtor();
 
     const master = ctx.createGain();
-    master.gain.value = 0.9;
+    master.gain.value = 1;
 
-    // Clipping safety net, not a sound-design choice: several voices stacking
-    // (chord + drone + melody) can sum past 0 dBFS, and the compressor keeps
-    // that from turning into digital distortion.
-    const limiter = ctx.createDynamicsCompressor();
-    limiter.threshold.value = -8;
-    limiter.knee.value = 6;
-    limiter.ratio.value = 12;
-    limiter.attack.value = 0.003;
-    limiter.release.value = 0.12;
-
-    master.connect(limiter).connect(ctx.destination);
+    if (options.limiter) {
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = LIMITER_THRESHOLD_DB;
+      limiter.knee.value = 0;
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.12;
+      master.connect(limiter).connect(ctx.destination);
+    } else {
+      master.connect(ctx.destination);
+    }
 
     ref.current = { ctx, master };
   }
