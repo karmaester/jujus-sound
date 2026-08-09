@@ -15,7 +15,7 @@ import Lesson5 from "./Lesson5";
 import Lesson6 from "./Lesson6";
 import LessonShell from "./LessonShell";
 import ScaleCard, { type ScaleView } from "./ScaleCard";
-import shared from "./shared.module.css";
+import shared from "../shared.module.css";
 import Timeline from "./Timeline";
 import styles from "./WorldScales.module.css";
 

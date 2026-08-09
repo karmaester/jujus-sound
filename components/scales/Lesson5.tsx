@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import type { FeedbackState, LessonProps } from "@/lib/scales/types";
-import DeepDive from "./DeepDive";
+import DeepDive from "../learn/DeepDive";
 import Feedback from "./Feedback";
-import LessonSection from "./LessonSection";
-import styles from "./Lessons.module.css";
-import shared from "./shared.module.css";
+import LessonSection from "../learn/LessonSection";
+import styles from "../learn/prose.module.css";
+import shared from "../shared.module.css";
 
 const LEVELS = [50, 25, 10];
 

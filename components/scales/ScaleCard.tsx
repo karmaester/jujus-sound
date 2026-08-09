@@ -5,7 +5,7 @@ import type { Family, Scale } from "@/lib/scales/types";
 import GuitarView, { type FretDot } from "./GuitarView";
 import PianoView from "./PianoView";
 import styles from "./ScaleCard.module.css";
-import shared from "./shared.module.css";
+import shared from "../shared.module.css";
 import Wheel from "./Wheel";
 
 export type ScaleView = "wheel" | "piano" | "guitar";

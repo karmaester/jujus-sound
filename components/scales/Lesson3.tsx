@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import type { LessonProps } from "@/lib/scales/types";
-import DeepDive from "./DeepDive";
-import LessonSection from "./LessonSection";
-import styles from "./Lessons.module.css";
-import shared from "./shared.module.css";
+import DeepDive from "../learn/DeepDive";
+import LessonSection from "../learn/LessonSection";
+import styles from "../learn/prose.module.css";
+import shared from "../shared.module.css";
 
 /** Lesson 3 — build the major pentatonic by stacking fifths, folded into an octave. */
 export default function Lesson3({ playNote, onDone, goToScale }: LessonProps) {
