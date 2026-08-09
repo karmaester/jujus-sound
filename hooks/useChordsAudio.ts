@@ -26,6 +26,9 @@ const PARTIALS: [number, number][] = [
 
 const DEFAULT_SPREAD = 0.012;
 
+/** Fade applied by `stopAll`. Cutting oscillators dead mid-sustain pops. */
+const STOP_FADE_SECONDS = 0.03;
+
 /**
  * Polyphonic additive-synth engine for the chord builder.
  *
@@ -37,6 +40,9 @@ const DEFAULT_SPREAD = 0.012;
 export function useChordsAudio(): UseChordsAudioResult {
   const busRef = useRef<AudioBus | null>(null);
   const voicesRef = useRef<Set<OscillatorNode>>(new Set());
+  // Envelope nodes are tracked alongside the oscillators so `stopAll` can fade
+  // them out instead of cutting the waveform mid-cycle.
+  const envelopesRef = useRef<Set<GainNode>>(new Set());
 
   // `limiter: true` because several voices can overlap; the scales engine is
   // monophonic and stays bit-transparent without it.
@@ -53,7 +59,9 @@ export function useChordsAudio(): UseChordsAudioResult {
       master.gain.setValueAtTime(0, at);
       master.gain.linearRampToValueAtTime(level, at + 0.02);
       master.gain.setTargetAtTime(0.0001, at + dur * 0.55, dur * 0.25);
+      envelopesRef.current.add(master);
 
+      let live = PARTIALS.length;
       PARTIALS.forEach(([ratio, amp]) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -66,6 +74,11 @@ export function useChordsAudio(): UseChordsAudioResult {
         voicesRef.current.add(osc);
         osc.onended = () => {
           voicesRef.current.delete(osc);
+          live -= 1;
+          if (live === 0) {
+            master.disconnect();
+            envelopesRef.current.delete(master);
+          }
         };
       });
     },
@@ -101,14 +114,23 @@ export function useChordsAudio(): UseChordsAudioResult {
     const bus = busRef.current;
     if (!bus) return;
     const now = bus.ctx.currentTime;
+    const end = now + STOP_FADE_SECONDS;
+
+    // Fade first, then stop: silencing the envelopes over a few milliseconds
+    // avoids the click a hard `osc.stop()` makes when it truncates a waveform
+    // partway through a cycle.
+    envelopesRef.current.forEach((envelope) => {
+      envelope.gain.cancelScheduledValues(now);
+      envelope.gain.setValueAtTime(envelope.gain.value, now);
+      envelope.gain.linearRampToValueAtTime(0.0001, end);
+    });
     voicesRef.current.forEach((osc) => {
       try {
-        osc.stop(now);
+        osc.stop(end);
       } catch {
         // Already stopped or never started — nothing left to cancel.
       }
     });
-    voicesRef.current.clear();
   }, []);
 
   return { playNote, playChord, stopAll };
