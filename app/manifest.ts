@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Juju's Sound",
     short_name: "Juju's Sound",
     description:
-      "Captura melodías como MIDI y explora las escalas del mundo, directo desde el navegador.",
+      "Captura melodías como MIDI, explora las escalas del mundo y construye acordes, directo desde el navegador.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b0a10",

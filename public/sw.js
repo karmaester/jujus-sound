@@ -2,8 +2,18 @@
 // Runtime caching only: Next emits content-hashed asset URLs, so a
 // stale-while-revalidate strategy stays correct across deploys without a
 // brittle precache manifest.
-const CACHE = "jujus-sound-v1";
-const SHELL = ["/", "/escalas", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+// Bump CACHE whenever SHELL changes: the activate handler deletes every cache
+// whose key differs, and that eviction is the only thing that makes an already
+// installed client precache the new routes.
+const CACHE = "jujus-sound-v2";
+const SHELL = [
+  "/",
+  "/escalas",
+  "/acordes",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
