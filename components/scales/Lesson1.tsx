@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import type { FeedbackState, LessonProps } from "@/lib/scales/types";
-import DeepDive from "./DeepDive";
+import DeepDive from "../learn/DeepDive";
 import Feedback from "./Feedback";
-import LessonSection from "./LessonSection";
-import styles from "./Lessons.module.css";
-import shared from "./shared.module.css";
+import LessonSection from "../learn/LessonSection";
+import styles from "../learn/prose.module.css";
+import shared from "../shared.module.css";
 
 /** Lesson 1 — the octave: two frequency pairs, one a 2:1 ratio. */
 export default function Lesson1({ playNote, onDone, goToScale }: LessonProps) {

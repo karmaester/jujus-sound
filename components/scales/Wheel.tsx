@@ -13,6 +13,8 @@ interface WheelProps {
   compareColor?: string | null;
 }
 
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
 /** Circular interval map: each degree placed at its angle around a 1200¢
  * octave. Geometry ported verbatim from the original artifact's Wheel. */
 export default function Wheel({ scale, cents, color, activeIdx, onTap, compareCents, compareColor }: WheelProps) {
@@ -20,7 +22,12 @@ export default function Wheel({ scale, cents, color, activeIdx, onTap, compareCe
   const C = 150;
   const pt = (c: number, r: number): [number, number] => {
     const a = (c / 1200) * Math.PI * 2 - Math.PI / 2;
-    return [C + r * Math.cos(a), C + r * Math.sin(a)];
+    // Rounded, and not for tidiness: `Math.cos`/`Math.sin` are only specified
+    // to be approximations, so Node and the browser can disagree in the last
+    // bit and React reports that as a hydration mismatch. Three decimals is
+    // finer than a 300-unit viewBox can render and identical on both sides.
+    // Only visible since `/escalas?scale=…` server-renders the Explore tab.
+    return [round(C + r * Math.cos(a)), round(C + r * Math.sin(a))];
   };
 
   return (

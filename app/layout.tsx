@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: "Juju's Sound",
   applicationName: "Juju's Sound",
   description:
-    "Captura melodías como MIDI y explora las escalas del mundo, directo desde el navegador.",
+    "Captura melodías como MIDI, explora las escalas del mundo y construye acordes, directo desde el navegador.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

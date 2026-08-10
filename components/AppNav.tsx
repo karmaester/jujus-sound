@@ -7,10 +7,11 @@ import styles from "./AppNav.module.css";
 const LINKS = [
   { href: "/", label: "Melodía → MIDI" },
   { href: "/escalas", label: "Atlas de Escalas" },
+  { href: "/acordes", label: "Constructor de Acordes" },
 ];
 
 /** Shared top navigation, rendered once from the root layout so it appears
- * on every route ("/" and "/escalas"). */
+ * on every route ("/", "/escalas" and "/acordes"). */
 export default function AppNav() {
   const pathname = usePathname();
 

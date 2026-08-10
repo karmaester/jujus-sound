@@ -1,5 +1,7 @@
 // Domain types for the World Scales explorer (Atlas de Escalas).
 
+import type { PlayNoteFn } from "@/lib/audio-types";
+
 export type FamilyId =
   | "western"
   | "pentatonic"
@@ -56,15 +58,9 @@ export interface FeedbackState {
   msg: string;
 }
 
-/** Options accepted by the additive-synth `playNote`. */
-export interface PlayNoteOptions {
-  when?: number;
-  dur?: number;
-  bell?: boolean;
-  gain?: number;
-}
-
-export type PlayNoteFn = (freq: number, options?: PlayNoteOptions) => void;
+// Re-exported from the tool-neutral audio contracts so existing importers keep
+// working; the definitions themselves are not scales-specific.
+export type { PlayNoteFn, PlayNoteOptions } from "@/lib/audio-types";
 
 /** Shared prop contract for the six ear-training lessons. */
 export interface LessonProps {
